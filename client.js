@@ -125,19 +125,36 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = `
-.nbt-root{position:relative;box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary)}
+.nbt-root{position:relative;box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);
+--nbt-accent:#5B7FA6;
+--nbt-accent-soft:color-mix(in srgb,#5B7FA6 12%,var(--dsw-alias-bg-base));
+--nbt-accent-ink:color-mix(in srgb,#4E6F94 74%,var(--dsw-alias-label-primary));
+--nbt-green-soft:color-mix(in srgb,#6E9B7A 14%,var(--dsw-alias-bg-base));
+--nbt-green-ink:color-mix(in srgb,#4F7A5C 76%,var(--dsw-alias-label-primary));
+--nbt-purple-soft:color-mix(in srgb,#8B7FB8 13%,var(--dsw-alias-bg-base));
+--nbt-purple-ink:color-mix(in srgb,#6F639E 76%,var(--dsw-alias-label-primary));
+--nbt-amber-soft:color-mix(in srgb,#B89040 14%,var(--dsw-alias-bg-base));
+--nbt-amber-ink:color-mix(in srgb,#8F6C28 78%,var(--dsw-alias-label-primary));
+--nbt-danger-soft:color-mix(in srgb,#C07070 11%,var(--dsw-alias-bg-base));
+--nbt-danger-ink:color-mix(in srgb,#A85C5C 78%,var(--dsw-alias-label-primary));
+--nbt-card:color-mix(in srgb,#FFFFFF 16%,var(--dsw-alias-bg-base));
+--nbt-line:color-mix(in srgb,var(--dsw-alias-label-primary) 11%,transparent);
+--nbt-hover:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent);
+--nbt-rail-bg:color-mix(in srgb,var(--dsw-alias-label-primary) 3.5%,var(--dsw-alias-bg-base));
+--nbt-ink-soft:color-mix(in srgb,var(--dsw-alias-label-primary) 58%,transparent);
+--nbt-chip-bg:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,var(--dsw-alias-bg-base))}
 .nbt-head{flex:none;display:flex;align-items:flex-start;gap:14px;padding:calc(24px + var(--dsh-frame-top-clearance,0px)) max(24px,4vw) 16px}
-.nbt-mark{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:var(--dsw-alias-brand-primary);background:var(--dsw-alias-bg-layer-2)}
+.nbt-mark{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:var(--nbt-accent-ink);background:var(--nbt-accent-soft)}
 .nbt-headText{flex:1;min-width:0}
 .nbt-title{margin:0;font-size:21px;line-height:28px;font-weight:600;letter-spacing:-.01em}
 .nbt-subtitle{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:var(--dsw-alias-label-secondary)}
 .nbt-body{flex:1;min-height:0;display:flex;border-top:1px solid var(--dsw-alias-border-l1)}
-.nbt-rail{flex:none;width:232px;box-sizing:border-box;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1)}
+.nbt-rail{flex:none;width:232px;box-sizing:border-box;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--nbt-line);background:var(--nbt-rail-bg)}
 .nbt-railHead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 8px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-secondary)}
 .nbt-railList{flex:1;min-height:0;overflow:auto;padding:2px 8px 10px}
 .nbt-project{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:8px 10px;margin:2px 0;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;line-height:1.3;text-align:left;cursor:pointer}
 .nbt-project:hover{background:var(--dsw-alias-bg-layer-2)}
-.nbt-project[data-active="true"]{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 13%,transparent);color:var(--dsw-alias-brand-primary);font-weight:600}
+.nbt-project[data-active="true"]{background:var(--nbt-accent-soft);color:var(--nbt-accent-ink);font-weight:600}
 .nbt-projectName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nbt-projectCount{flex:none;font-size:11px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
 .nbt-project[data-active="true"] .nbt-projectCount{color:inherit;opacity:.75}
@@ -148,25 +165,30 @@ window.__ModuleLoader__.load({
 .nbt-mainInner{max-width:1080px;margin:0 auto}
 .nbt-projectHead{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
 .nbt-projectTitle{margin:0;font-size:18px;line-height:26px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nbt-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:28px;padding:0 10px;border:1px solid var(--dsw-alias-border-l2);border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;line-height:1;cursor:pointer;white-space:nowrap;transition:background-color .12s,color .12s,border-color .12s}
-.nbt-btn:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
+.nbt-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:28px;padding:0 11px;border:1px solid var(--nbt-line);border-radius:8px;background:transparent;color:var(--nbt-ink-soft);font:inherit;font-size:12px;line-height:1;cursor:pointer;white-space:nowrap;transition:background-color .12s,color .12s,border-color .12s}
+.nbt-btn:hover:not(:disabled){background:var(--nbt-hover);color:var(--dsw-alias-label-primary)}
 .nbt-btn:disabled{opacity:.45;cursor:default}
 .nbt-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
-.nbt-btnPrimary{border-color:transparent;background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base)}
-.nbt-btnPrimary:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-brand-primary) 86%,var(--dsw-alias-label-primary));color:var(--dsw-alias-bg-base)}
-.nbt-btnDanger{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 50%,transparent);color:var(--dsw-alias-state-error-primary)}
+.nbt-btnSync{border-color:color-mix(in srgb,#6E9B7A 30%,transparent);background:var(--nbt-green-soft);color:var(--nbt-green-ink)}
+.nbt-btnSync:hover:not(:disabled){background:color-mix(in srgb,#6E9B7A 20%,var(--dsw-alias-bg-base));color:var(--nbt-green-ink)}
+.nbt-btnSynced{border-color:color-mix(in srgb,#6E9B7A 28%,transparent);background:transparent;color:var(--nbt-green-ink)}
+.nbt-btnMap{border-color:color-mix(in srgb,#8B7FB8 30%,transparent);background:var(--nbt-purple-soft);color:var(--nbt-purple-ink)}
+.nbt-btnMap:hover:not(:disabled){background:color-mix(in srgb,#8B7FB8 19%,var(--dsw-alias-bg-base));color:var(--nbt-purple-ink)}
+.nbt-btnPrimary{border-color:color-mix(in srgb,var(--nbt-accent) 26%,transparent);background:var(--nbt-accent-soft);color:var(--nbt-accent-ink)}
+.nbt-btnPrimary:hover:not(:disabled){background:color-mix(in srgb,var(--nbt-accent) 20%,var(--dsw-alias-bg-base));color:var(--nbt-accent-ink)}
+.nbt-btnDanger{border-color:color-mix(in srgb,#C07070 34%,transparent);color:var(--nbt-danger-ink)}
 .nbt-btnGhost{border-color:transparent;background:transparent}
 .nbt-cards{display:flex;flex-direction:column;gap:12px}
-.nbt-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);transition:border-color .14s,box-shadow .14s}
-.nbt-card:hover{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 38%,var(--dsw-alias-border-l1));box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.nbt-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 18px;border:1px solid var(--nbt-line);border-radius:14px;background:var(--nbt-card);box-shadow:0 1px 2px rgba(60,70,90,.04);transition:border-color .14s,box-shadow .14s}
+.nbt-card:hover{border-color:color-mix(in srgb,var(--nbt-accent) 42%,var(--nbt-line));box-shadow:0 6px 18px rgba(91,127,166,.10)}
 .nbt-cardHead{display:flex;align-items:flex-start;gap:10px}
 .nbt-cardTitle{margin:0;flex:1;min-width:0;font-size:14.5px;line-height:1.45;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .nbt-cardTitle:hover{color:var(--dsw-alias-brand-primary)}
 .nbt-cardText{margin:0;font-size:12.5px;line-height:1.6;color:var(--dsw-alias-label-secondary);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;word-break:break-word}
 .nbt-cardMeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--dsw-alias-label-secondary)}
-.nbt-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);font-size:10.5px;line-height:1.4;color:var(--dsw-alias-label-secondary);white-space:nowrap}
-.nbt-chipOn{border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 45%,transparent);color:var(--dsw-alias-state-success-primary)}
-.nbt-chipWarn{border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 45%,transparent);color:var(--dsw-alias-state-warn-primary)}
+.nbt-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid var(--nbt-line);background:var(--nbt-chip-bg);font-size:10.5px;line-height:1.4;color:var(--nbt-ink-soft);white-space:nowrap}
+.nbt-chipOn{border-color:color-mix(in srgb,#6E9B7A 32%,transparent);background:var(--nbt-green-soft);color:var(--nbt-green-ink)}
+.nbt-chipWarn{border-color:color-mix(in srgb,#B89040 32%,transparent);background:var(--nbt-amber-soft);color:var(--nbt-amber-ink)}
 .nbt-cardActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
 .nbt-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 20px;text-align:center;color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.7}
 .nbt-emptyIcon{opacity:.55}
@@ -187,16 +209,16 @@ window.__ModuleLoader__.load({
 .nbt-mindNode{cursor:pointer}
 .nbt-mindNode rect{transition:filter .12s}
 .nbt-mindNode:hover rect{filter:brightness(1.12)}
-.nbt-mindFoot{flex:none;display:flex;align-items:center;gap:10px;padding:10px max(20px,3vw);border-top:1px solid var(--dsw-alias-border-l1);font-size:11.5px;color:var(--dsw-alias-label-secondary)}
+.nbt-mindFoot{flex:none;display:flex;align-items:center;gap:10px;padding:10px max(20px,3vw);border-top:1px solid var(--nbt-line);font-size:11.5px;color:var(--nbt-ink-soft)}
 .nbt-mask{position:absolute;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:rgba(8,10,14,.48)}
-.nbt-modal{width:min(560px,100%);max-height:min(80vh,720px);display:flex;flex-direction:column;border:1px solid var(--dsw-alias-border-l2);border-radius:14px;background:var(--dsw-alias-bg-base);box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden}
+.nbt-modal{width:min(560px,100%);max-height:min(80vh,720px);display:flex;flex-direction:column;border:1px solid var(--nbt-line);border-radius:16px;background:var(--nbt-card);box-shadow:0 20px 50px rgba(40,50,70,.18);overflow:hidden}
 .nbt-modalHead{padding:16px 18px 6px}
 .nbt-modalTitle{margin:0;font-size:15px;font-weight:600}
 .nbt-modalHint{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--dsw-alias-label-secondary)}
 .nbt-modalBody{flex:1;min-height:0;overflow:auto;padding:12px 18px}
-.nbt-preview{margin:0;padding:12px 14px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-layer-1);font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-primary)}
+.nbt-preview{margin:0;padding:12px 14px;border:1px solid var(--nbt-line);border-radius:10px;background:color-mix(in srgb,#5B7FA6 5%,var(--dsw-alias-bg-base));font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-primary)}
 .nbt-modalFoot{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:12px 18px 16px}
-.nbt-toast{position:absolute;left:50%;bottom:24px;z-index:90;transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:var(--dsw-alias-label-primary);color:var(--dsw-alias-bg-base);font-size:12.5px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:min(560px,86vw);text-align:center}
+.nbt-toast{position:absolute;left:50%;bottom:24px;z-index:90;transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:color-mix(in srgb,#3E4A5C 92%,var(--dsw-alias-bg-base));color:#fff;font-size:12.5px;line-height:1.4;box-shadow:0 10px 26px rgba(40,50,70,.25);max-width:min(560px,86vw);text-align:center}
 @media (max-width:720px){.nbt-rail{width:168px}.nbt-cardMeta{display:none}}
 `
 
@@ -370,7 +392,7 @@ window.__ModuleLoader__.load({
                       key: `l${index}`,
                       d: `M${link.from.x + link.from.width} ${link.from.y} C${link.from.x + link.from.width + 60} ${link.from.y}, ${link.to.x - 60} ${link.to.y}, ${link.to.x} ${link.to.y}`,
                       fill: 'none',
-                      stroke: 'color-mix(in srgb, var(--dsw-alias-brand-primary) 45%, transparent)',
+                      stroke: 'color-mix(in srgb, #5B7FA6 38%, transparent)',
                       strokeWidth: 1.6,
                     }),
                   ),
@@ -378,12 +400,12 @@ window.__ModuleLoader__.load({
                     const isRoot = node.depth === 0
                     const hasKids = node.children.length > 0
                     const fill = isRoot
-                      ? 'color-mix(in srgb, var(--dsw-alias-brand-primary) 92%, #000)'
+                      ? 'color-mix(in srgb, #5B7FA6 52%, var(--dsw-alias-bg-base))'
                       : node.depth === 1
-                        ? 'color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, var(--dsw-alias-bg-layer-1))'
-                        : 'var(--dsw-alias-bg-layer-1)'
-                    const stroke = isRoot ? 'transparent' : 'var(--dsw-alias-border-l1)'
-                    const textColor = isRoot ? 'var(--dsw-alias-bg-base)' : 'var(--dsw-alias-label-primary)'
+                        ? 'color-mix(in srgb, #5B7FA6 15%, var(--dsw-alias-bg-base))'
+                        : 'var(--nbt-card)'
+                    const stroke = isRoot ? 'transparent' : 'var(--nbt-line)'
+                    const textColor = 'var(--dsw-alias-label-primary)'
                     return h(
                       'g',
                       { key: node.key, className: 'nbt-mindNode', transform: `translate(${node.x} ${node.y})`, onClick: hasKids ? () => toggle(node) : undefined },
@@ -397,7 +419,7 @@ window.__ModuleLoader__.load({
                         ? h(
                             'g',
                             { transform: `translate(${node.width - 2} 0)` },
-                            h('circle', { cx: 8, cy: 0, r: 7, fill: 'var(--dsw-alias-bg-base)', stroke: 'var(--dsw-alias-border-l2)' }),
+                            h('circle', { cx: 8, cy: 0, r: 7, fill: 'var(--nbt-card)', stroke: 'var(--nbt-line)' }),
                             h(
                               'text',
                               { x: 8, y: 1, textAnchor: 'middle', dominantBaseline: 'middle', fill: 'var(--dsw-alias-label-secondary)', fontSize: 10 },
@@ -493,8 +515,8 @@ window.__ModuleLoader__.load({
             h('span', { className: 'nbt-dot' + (status === 'dirty' ? ' nbt-dotDirty' : '') }),
             status === 'saving' ? t('saving') : status === 'dirty' ? t('unsaved') : t('saved'),
           ),
-          h('button', { className: 'nbt-btn', onClick: () => onMindmap(note.id) }, t('mindmap')),
-          h('button', { className: 'nbt-btn', onClick: () => onSync(note.id) }, note.syncedAt ? t('synced') : t('sync')),
+          h('button', { className: 'nbt-btn nbt-btnMap', onClick: () => onMindmap(note.id) }, t('mindmap')),
+          h('button', { className: 'nbt-btn nbt-btnSync', onClick: () => onSync(note.id) }, note.syncedAt ? t('synced') : t('sync')),
           h('button', { className: 'nbt-btn nbt-btnDanger', onClick: () => onDelete(note.id) }, t('delete')),
         ),
         h(
@@ -815,8 +837,8 @@ window.__ModuleLoader__.load({
                                 'div',
                                 { className: 'nbt-cardActions' },
                                 h('button', { className: 'nbt-btn', onClick: () => setEditingId(note.id) }, t('edit')),
-                                h('button', { className: 'nbt-btn', onClick: () => openMindmap(note.id), disabled: busy === note.id }, busy === note.id ? t('generating') : t('mindmap')),
-                                h('button', { className: 'nbt-btn' + (note.syncedAt ? '' : ' nbt-btnPrimary'), onClick: () => startSync(note.id), disabled: busy === note.id }, note.syncedAt ? t('synced') : note.memoryId ? t('syncUpdate') : t('sync')),
+                                h('button', { className: 'nbt-btn nbt-btnMap', onClick: () => openMindmap(note.id), disabled: busy === note.id }, busy === note.id ? t('generating') : t('mindmap')),
+                                h('button', { className: 'nbt-btn' + (note.syncedAt ? ' nbt-btnSynced' : ' nbt-btnSync'), onClick: () => startSync(note.id), disabled: busy === note.id }, note.syncedAt ? t('synced') : note.memoryId ? t('syncUpdate') : t('sync')),
                                 h('button', { className: 'nbt-btn nbt-btnGhost nbt-btnDanger', onClick: () => deleteNote(note) }, t('delete')),
                               ),
                             ),
