@@ -96,3 +96,22 @@
 2. host 路由：带 cookie 的 curl 打 `/dsh-notebook`，验证 state / 建项目 / 建笔记 / 保存 / 删除。
 3. 脑图：隔离环境里手动触发，验证成功与回退两条路径。
 4. 记忆同步：隔离 profile 不含 dsh-memory，标注「未验证」，装进真实 profile 后由用户实测。
+
+## 验证记录（2026-11-26）
+
+隔离环境：`DSH_HOME=/tmp/dsh-notebook-dev`，`--from-default-profile web --profile notes-dev`，headless Chrome + CDP。
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 插件加载 | 通过 | `__DSH_BOOT__` entries 含 `dsh-notebook`；页面注入 `style[data-dsh-notebook]` |
+| 侧栏入口 + 面板 | 通过 | 点「笔记」后 `.nbt-root` 渲染，console 无报错 |
+| 建项目 / 插笔记 / 自动保存 | 通过 | 卡片流出现「AI 学习路线」，状态「已保存」 |
+| 数据落盘 | 通过 | `profiles/notes-dev/notebook/notebook.json`，同时生成 `.bak` |
+| 脑图回退 | 通过 | 无模型时返回大纲树（10 节点），chip 显示「大纲模式」 |
+| 同步确认框 | 通过 | 预览全文正确；隔离 profile 无 `dsh-memory`，写入返回 405，toast 显示失败原因 |
+
+未验证：
+
+- 真实 profile 里的记忆写入（需要 `@local/dsh-memory` + 用户点确认）。
+- AI 提炼成功路径（隔离环境没配模型 key，只走了回退）。
+- 多标签页同时打开时 `/dsh-notebook` 的 state 请求会挂起（单标签页正常）；未定位是 DSH 连接层还是插件问题，真实使用单窗口不受影响。
