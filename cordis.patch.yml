@@ -1,0 +1,7 @@
+# dsh-notebook —— bundle patch
+# 安装：
+#   dsh plugin add <本目录绝对路径> --profile desktop
+# 或通过 DSH 的插件管理器安装本目录。
+- insert:
+    - id: dsh-notebook
+      name: dsh-notebook
