@@ -21,6 +21,7 @@ window.__ModuleLoader__.load({
       emptyProjects: '还没有项目。先建一个，比如「AI学习」。',
       notesCount: '{count} 篇',
       emptyProject: '这个项目还是空的，点下面的按钮插入第一块笔记面板。',
+      pickNote: '从左边选一篇，或者点下面新建一篇。',
       insertPanel: '插入笔记面板',
       edit: '编辑',
       mindmap: '脑图',
@@ -78,6 +79,7 @@ window.__ModuleLoader__.load({
       emptyProjects: 'No projects yet. Create one, e.g. "AI study".',
       notesCount: '{count} notes',
       emptyProject: 'This project is empty. Insert the first note panel below.',
+      pickNote: 'Pick a note on the left, or create one below.',
       insertPanel: 'Insert note panel',
       edit: 'Edit',
       mindmap: 'Mind map',
@@ -125,7 +127,7 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = `
-.nbt-root{position:relative;box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);
+.nbt-root{position:relative;box-sizing:border-box;width:100%;height:100%;min-height:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);
 --nbt-accent:#5B7FA6;
 --nbt-accent-soft:color-mix(in srgb,#5B7FA6 12%,var(--dsw-alias-bg-base));
 --nbt-accent-ink:color-mix(in srgb,#4E6F94 74%,var(--dsw-alias-label-primary));
@@ -149,7 +151,7 @@ window.__ModuleLoader__.load({
 .nbt-title{margin:0;font-size:21px;line-height:28px;font-weight:600;letter-spacing:-.01em}
 .nbt-subtitle{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:var(--dsw-alias-label-secondary)}
 .nbt-body{flex:1;min-height:0;display:flex;border-top:1px solid var(--dsw-alias-border-l1)}
-.nbt-rail{flex:none;width:232px;box-sizing:border-box;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--nbt-line);background:var(--nbt-rail-bg)}
+.nbt-rail{flex:none;width:200px;box-sizing:border-box;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--nbt-line);background:var(--nbt-rail-bg)}
 .nbt-railHead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 8px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-secondary)}
 .nbt-railList{flex:1;min-height:0;overflow:auto;padding:2px 8px 10px}
 .nbt-project{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:8px 10px;margin:2px 0;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;line-height:1.3;text-align:left;cursor:pointer}
@@ -161,6 +163,21 @@ window.__ModuleLoader__.load({
 .nbt-railFoot{flex:none;display:flex;gap:6px;padding:10px 10px 12px;border-top:1px solid var(--dsw-alias-border-l1)}
 .nbt-input{flex:1;min-width:0;height:30px;box-sizing:border-box;padding:0 9px;border:1px solid var(--dsw-alias-border-l2);border-radius:7px;background:var(--dsw-alias-bg-base);color:inherit;font:inherit;font-size:12.5px;outline:none}
 .nbt-input:focus{border-color:var(--dsw-alias-brand-primary)}
+.nbt-list{flex:none;width:224px;box-sizing:border-box;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--nbt-line);background:var(--nbt-rail-bg)}
+.nbt-listHead{flex:none;display:flex;align-items:center;gap:6px;padding:10px 10px 8px;border-bottom:1px solid var(--nbt-line)}
+.nbt-listTitle{flex:1;min-width:0;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbt-listBody{flex:1;min-height:0;overflow:auto;padding:6px 8px}
+.nbt-noteItem{display:block;width:100%;box-sizing:border-box;padding:9px 10px;margin:2px 0;border:0;border-radius:9px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;transition:background-color .12s}
+.nbt-noteItem:hover{background:var(--nbt-hover)}
+.nbt-noteItem[data-active="true"]{background:var(--nbt-accent-soft);color:var(--nbt-accent-ink)}
+.nbt-noteTitle{display:block;font-size:13px;line-height:1.45;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbt-noteMeta{display:block;margin-top:2px;font-size:10.5px;color:var(--nbt-ink-soft)}
+.nbt-listFoot{flex:none;padding:8px 10px 12px;border-top:1px solid var(--nbt-line)}
+.nbt-editorPane{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-base)}
+.nbt-editorHead{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:9px 18px;border-bottom:1px solid var(--nbt-line);min-height:48px;box-sizing:border-box}
+.nbt-editorActions{flex:none;display:flex;align-items:center;gap:6px}
+.nbt-editorBody{flex:1;min-height:0;display:flex;flex-direction:column;padding:18px max(20px,2.6vw) 12px;box-sizing:border-box;width:100%;max-width:1080px;margin:0 auto}
+.nbt-editorFoot{flex:none;display:flex;align-items:center;gap:8px;padding:8px 18px;border-top:1px solid var(--nbt-line);font-size:11px;color:var(--nbt-ink-soft)}
 .nbt-main{flex:1;min-width:0;min-height:0;overflow:auto;padding:20px max(20px,3vw) 40px}
 .nbt-mainInner{max-width:1080px;margin:0 auto}
 .nbt-projectHead{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
@@ -219,7 +236,9 @@ window.__ModuleLoader__.load({
 .nbt-preview{margin:0;padding:12px 14px;border:1px solid var(--nbt-line);border-radius:10px;background:color-mix(in srgb,#5B7FA6 5%,var(--dsw-alias-bg-base));font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-primary)}
 .nbt-modalFoot{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:12px 18px 16px}
 .nbt-toast{position:absolute;left:50%;bottom:24px;z-index:90;transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:color-mix(in srgb,#3E4A5C 92%,var(--dsw-alias-bg-base));color:#fff;font-size:12.5px;line-height:1.4;box-shadow:0 10px 26px rgba(40,50,70,.25);max-width:min(560px,86vw);text-align:center}
-@media (max-width:720px){.nbt-rail{width:168px}.nbt-cardMeta{display:none}}
+@media (max-width:1080px){.nbt-rail{width:176px}.nbt-list{width:204px}}
+@media (max-width:860px){.nbt-rail{display:none}}
+@media (max-width:720px){.nbt-list{width:180px}}
 `
 
     // ---------- 工具 ----------
@@ -449,7 +468,7 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function Editor({ note, t, onClose, onSave, onMindmap, onSync, onDelete }) {
+    function EditorPane({ note, t, onSave, onMindmap, onSync, onDelete, busy }) {
       const [title, setTitle] = useState(note.title || '')
       const [content, setContent] = useState(note.content || '')
       const [status, setStatus] = useState('saved')
@@ -459,6 +478,10 @@ window.__ModuleLoader__.load({
 
       const flush = useCallback(async () => {
         const { title: nextTitle, content: nextContent } = latestRef.current
+        if (nextTitle === (note.title || '') && nextContent === (note.content || '')) {
+          setStatus('saved')
+          return
+        }
         setStatus('saving')
         try {
           await onSave(note.id, nextTitle, nextContent)
@@ -466,70 +489,66 @@ window.__ModuleLoader__.load({
         } catch {
           setStatus('dirty')
         }
-      }, [note.id, onSave])
+      }, [note.id, note.title, note.content, onSave])
+
+      const flushRef = useRef(flush)
+      flushRef.current = flush
 
       useEffect(() => {
         return () => {
           if (timerRef.current) clearTimeout(timerRef.current)
+          flushRef.current()
         }
       }, [])
 
       const schedule = () => {
         setStatus('dirty')
         if (timerRef.current) clearTimeout(timerRef.current)
-        timerRef.current = setTimeout(flush, 700)
-      }
-
-      const onChangeTitle = (event) => {
-        setTitle(event.target.value)
-        schedule()
-      }
-      const onChangeContent = (event) => {
-        setContent(event.target.value)
-        schedule()
+        timerRef.current = setTimeout(() => flushRef.current(), 700)
       }
 
       return h(
         'div',
-        { className: 'nbt-overlay' },
+        { className: 'nbt-editorPane' },
         h(
           'div',
-          { className: 'nbt-overlayHead' },
-          h(
-            'button',
-            {
-              className: 'nbt-btn',
-              onClick: async () => {
-                if (timerRef.current) clearTimeout(timerRef.current)
-                await flush()
-                onClose()
-              },
-            },
-            h(Chevron, { dir: 'left' }),
-            t('back'),
+          { className: 'nbt-editorHead' },
+          h('div', { className: 'nbt-editorActions' },
+            h('button', { className: 'nbt-btn nbt-btnMap', onClick: () => onMindmap(note.id), disabled: busy }, t('mindmap')),
+            h('button', { className: 'nbt-btn' + (note.syncedAt ? ' nbt-btnSynced' : ' nbt-btnSync'), onClick: () => onSync(note.id), disabled: busy }, note.syncedAt ? t('synced') : note.memoryId ? t('syncUpdate') : t('sync')),
+            h('button', { className: 'nbt-btn nbt-btnDanger', onClick: () => onDelete(note) }, t('delete')),
           ),
-          h('div', { className: 'nbt-overlayTitle' }, note.title || t('noTitle')),
-          h(
-            'span',
-            { className: 'nbt-saveState' },
-            h('span', { className: 'nbt-dot' + (status === 'dirty' ? ' nbt-dotDirty' : '') }),
-            status === 'saving' ? t('saving') : status === 'dirty' ? t('unsaved') : t('saved'),
-          ),
-          h('button', { className: 'nbt-btn nbt-btnMap', onClick: () => onMindmap(note.id) }, t('mindmap')),
-          h('button', { className: 'nbt-btn nbt-btnSync', onClick: () => onSync(note.id) }, note.syncedAt ? t('synced') : t('sync')),
-          h('button', { className: 'nbt-btn nbt-btnDanger', onClick: () => onDelete(note.id) }, t('delete')),
         ),
         h(
           'div',
-          { className: 'nbt-editor' },
-          h('input', { className: 'nbt-titleInput', value: title, placeholder: t('titlePlaceholder'), onChange: onChangeTitle }),
+          { className: 'nbt-editorBody' },
+          h('input', {
+            className: 'nbt-titleInput',
+            value: title,
+            placeholder: t('titlePlaceholder'),
+            onChange: (event) => {
+              setTitle(event.target.value)
+              schedule()
+            },
+          }),
           h('textarea', {
             className: 'nbt-textarea',
             value: content,
             placeholder: t('contentPlaceholder'),
-            onChange: onChangeContent,
-            onBlur: flush,
+            onChange: (event) => {
+              setContent(event.target.value)
+              schedule()
+            },
+            onBlur: () => flushRef.current(),
           }),
+        ),
+        h(
+          'div',
+          { className: 'nbt-editorFoot' },
+          h('span', { className: 'nbt-dot' + (status === 'dirty' ? ' nbt-dotDirty' : '') }),
+          h('span', null, status === 'saving' ? t('saving') : status === 'dirty' ? t('unsaved') : t('saved')),
+          h('span', { style: { flex: 1 } }),
+          h('span', null, t('savedAt', { time: formatTime(note.updatedAt, t) })),
         ),
       )
     }
@@ -588,7 +607,7 @@ window.__ModuleLoader__.load({
         () => (activeProject ? notes.filter((note) => note.projectId === activeProject.id).sort((a, b) => (a.order - b.order) || (a.createdAt - b.createdAt)) : []),
         [notes, activeProject],
       )
-      const editingNote = notes.find((note) => note.id === editingId) || null
+      const editingNote = notes.find((note) => note.id === editingId && note.projectId === activeProject?.id) || null
       const mindmapNote = notes.find((note) => note.id === mindmapId) || null
 
       const patchNote = useCallback((next) => {
@@ -762,7 +781,7 @@ window.__ModuleLoader__.load({
               'div',
               { className: 'nbt-railList' },
               projects.length === 0
-                ? h('div', { style: { padding: '8px 6px', fontSize: 12, color: 'var(--dsw-alias-label-secondary)', lineHeight: 1.6 } }, t('emptyProjects'))
+                ? h('div', { style: { padding: '8px 6px', fontSize: 12, color: 'var(--nbt-ink-soft)', lineHeight: 1.6 } }, t('emptyProjects'))
                 : projects.map((project) =>
                     h(
                       'button',
@@ -770,7 +789,10 @@ window.__ModuleLoader__.load({
                         key: project.id,
                         className: 'nbt-project',
                         'data-active': project.id === activeProject?.id ? 'true' : 'false',
-                        onClick: () => setActiveId(project.id),
+                        onClick: () => {
+                          setActiveId(project.id)
+                          setEditingId('')
+                        },
                         onDoubleClick: () => renameProject(project),
                         title: project.name,
                       },
@@ -796,80 +818,66 @@ window.__ModuleLoader__.load({
             ),
           ),
           h(
-            'main',
-            { className: 'nbt-main' },
+            'section',
+            { className: 'nbt-list' },
             h(
               'div',
-              { className: 'nbt-mainInner' },
-              error ? h('div', { className: 'nbt-empty' }, t('loadFailed', { message: error })) : null,
-              !activeProject
-                ? h('div', { className: 'nbt-empty' }, h(NoteIcon, { size: 34 }), t('emptyProjects'))
-                : h(
-                    React.Fragment,
-                    null,
-                    h(
-                      'div',
-                      { className: 'nbt-projectHead' },
-                      h('h2', { className: 'nbt-projectTitle' }, activeProject.name),
-                      h('span', { className: 'nbt-chip' }, t('notesCount', { count: activeNotes.length })),
-                      h('button', { className: 'nbt-btn nbt-btnGhost', onClick: () => renameProject(activeProject) }, t('rename')),
-                      h('button', { className: 'nbt-btn nbt-btnGhost nbt-btnDanger', onClick: () => removeProject(activeProject) }, t('removeProject')),
-                    ),
-                    h(
-                      'div',
-                      { className: 'nbt-cards' },
-                      activeNotes.length === 0
-                        ? h('div', { className: 'nbt-empty' }, h(NoteIcon, { size: 30 }), t('emptyProject'))
-                        : activeNotes.map((note) =>
-                            h(
-                              'article',
-                              { key: note.id, className: 'nbt-card' },
-                              h(
-                                'div',
-                                { className: 'nbt-cardHead' },
-                                h('h3', { className: 'nbt-cardTitle', onClick: () => setEditingId(note.id), title: note.title || t('noTitle') }, note.title || t('noTitle')),
-                                note.syncedAt ? h('span', { className: 'nbt-chip nbt-chipOn' }, t('synced')) : null,
-                                note.mindmap ? h('span', { className: 'nbt-chip' + (note.mindmap.stale ? ' nbt-chipWarn' : '') }, note.mindmap.source === 'ai' ? t('aiBadge') : t('outlineBadge')) : null,
-                              ),
-                              note.content ? h('p', { className: 'nbt-cardText' }, summarize(note.content)) : null,
-                              h('div', { className: 'nbt-cardMeta' }, h('span', null, t('savedAt', { time: formatTime(note.updatedAt, t) }))),
-                              h(
-                                'div',
-                                { className: 'nbt-cardActions' },
-                                h('button', { className: 'nbt-btn', onClick: () => setEditingId(note.id) }, t('edit')),
-                                h('button', { className: 'nbt-btn nbt-btnMap', onClick: () => openMindmap(note.id), disabled: busy === note.id }, busy === note.id ? t('generating') : t('mindmap')),
-                                h('button', { className: 'nbt-btn' + (note.syncedAt ? ' nbt-btnSynced' : ' nbt-btnSync'), onClick: () => startSync(note.id), disabled: busy === note.id }, note.syncedAt ? t('synced') : note.memoryId ? t('syncUpdate') : t('sync')),
-                                h('button', { className: 'nbt-btn nbt-btnGhost nbt-btnDanger', onClick: () => deleteNote(note) }, t('delete')),
-                              ),
-                            ),
-                          ),
-                      h('button', { className: 'nbt-btn nbt-btnPrimary', style: { alignSelf: 'flex-start', marginTop: 4 }, onClick: createNote }, '+ ', t('insertPanel')),
-                    ),
-                  ),
+              { className: 'nbt-listHead' },
+              h('span', { className: 'nbt-listTitle' }, activeProject ? activeProject.name : t('projects')),
+              activeProject
+                ? h('button', { className: 'nbt-btn nbt-btnGhost', style: { height: 24, padding: '0 8px', fontSize: 11 }, onClick: () => renameProject(activeProject) }, t('rename'))
+                : null,
+              activeProject
+                ? h('button', { className: 'nbt-btn nbt-btnGhost nbt-btnDanger', style: { height: 24, padding: '0 8px', fontSize: 11 }, onClick: () => removeProject(activeProject) }, t('removeProject'))
+                : null,
+            ),
+            h(
+              'div',
+              { className: 'nbt-listBody' },
+              error
+                ? h('div', { style: { padding: '10px 8px', fontSize: 12, color: 'var(--nbt-danger-ink)', lineHeight: 1.7 } }, t('loadFailed', { message: error }))
+                : !activeProject
+                  ? h('div', { style: { padding: '10px 8px', fontSize: 12, color: 'var(--nbt-ink-soft)', lineHeight: 1.7 } }, t('emptyProjects'))
+                  : activeNotes.length === 0
+                    ? h('div', { style: { padding: '10px 8px', fontSize: 12, color: 'var(--nbt-ink-soft)', lineHeight: 1.7 } }, t('emptyProject'))
+                    : activeNotes.map((note) =>
+                        h(
+                          'button',
+                          {
+                            key: note.id,
+                            className: 'nbt-noteItem',
+                            'data-active': note.id === editingId ? 'true' : 'false',
+                            onClick: () => setEditingId(note.id),
+                            title: note.title || t('noTitle'),
+                          },
+                          h('span', { className: 'nbt-noteTitle' }, note.title || t('noTitle')),
+                          h('span', { className: 'nbt-noteMeta' }, note.syncedAt ? `${t('synced')} · ` : '', formatTime(note.updatedAt, t)),
+                        ),
+                      ),
+            ),
+            h(
+              'div',
+              { className: 'nbt-listFoot' },
+              h('button', { className: 'nbt-btn nbt-btnPrimary', style: { width: '100%' }, onClick: createNote, disabled: !activeProject }, '+ ', t('insertPanel')),
             ),
           ),
+          h(
+            'main',
+            { className: 'nbt-editorPane' },
+            editingNote
+              ? h(EditorPane, {
+                  key: editingNote.id,
+                  note: editingNote,
+                  t,
+                  busy: busy === editingNote.id,
+                  onSave: saveNote,
+                  onMindmap: openMindmap,
+                  onSync: startSync,
+                  onDelete: deleteNote,
+                })
+              : h('div', { className: 'nbt-empty' }, h(NoteIcon, { size: 36 }), activeProject ? t('pickNote') : t('emptyProjects')),
+          ),
         ),
-        editingNote
-          ? h(Editor, {
-              key: editingNote.id,
-              note: editingNote,
-              t,
-              onClose: () => setEditingId(''),
-              onSave: saveNote,
-              onMindmap: (id) => {
-                setEditingId('')
-                openMindmap(id)
-              },
-              onSync: (id) => {
-                setEditingId('')
-                startSync(id)
-              },
-              onDelete: (id) => {
-                setEditingId('')
-                deleteNote({ id })
-              },
-            })
-          : null,
         mindmapNote
           ? h(MindmapView, { note: mindmapNote, project: activeProject, t, onClose: () => setMindmapId('') })
           : null,
