@@ -2,7 +2,7 @@
   "name": "dsh-notebook",
   "version": "0.1.0",
   "private": true,
-  "description": "笔记记忆台：按项目记笔记，落盘保存，按需同步进长期记忆，按需由模型提炼成脑图",
+  "description": "拾忆：按项目记笔记，落盘保存，按需同步进长期记忆，按需由模型提炼成脑图",
   "type": "module",
   "main": "index.js",
   "exports": {

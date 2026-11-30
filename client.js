@@ -11,8 +11,8 @@ window.__ModuleLoader__.load({
     const MEMORY_ROUTE = '/dsh-memory'
 
     const zh = {
-      nav: '笔记',
-      title: '笔记记忆台',
+      nav: '拾忆',
+      title: '拾忆',
       subtitle: '按项目记笔记。停笔即保存，需要时再同步进记忆或提炼成脑图。',
       projects: '项目',
       newProject: '新建项目',
@@ -209,7 +209,8 @@ window.__ModuleLoader__.load({
 .nbt-cardActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
 .nbt-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 20px;text-align:center;color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.7}
 .nbt-emptyIcon{opacity:.55}
-.nbt-overlay{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary)}
+/* --dsw-alias-bg-base 在壁纸主题下是半透明的（当前 0.34），单用会让下层正文透上来；先垫一层不透明的 layer-1，再叠主题色。 */
+.nbt-overlay{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;background:linear-gradient(0deg,var(--dsw-alias-bg-base),var(--dsw-alias-bg-base)),var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary)}
 .nbt-overlayHead{flex:none;display:flex;align-items:center;gap:10px;padding:14px max(20px,3vw);border-bottom:1px solid var(--dsw-alias-border-l1)}
 .nbt-overlayTitle{flex:1;min-width:0;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nbt-editor{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:1080px;margin:0 auto;padding:18px max(28px,5vw) 32px;box-sizing:border-box}
